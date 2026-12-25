@@ -1,0 +1,19 @@
+name: Keep Supabase Awake
+
+on:
+  schedule:
+    - cron: "0 2 * * 1,4" # Every Monday & Thursday 09:00 Bangkok (UTC+7)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Edge Function Health (DB SELECT 1)
+        run: |
+          curl -fsS "https://lrptoycvabcyuojvmecn.supabase.co/functions/v1/api/health"
+      - name: Ping Supabase REST API
+        run: |
+          curl -fsS "https://lrptoycvabcyuojvmecn.supabase.co/rest/v1/" \
+            -H "apikey: sb_publishable_eRnXFQr6qFel3AEN3quafA_ASolgqQW" \
+            -o /dev/null
